@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title></title>
+    <style>
+      body {
+        font-family: "Arial", sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+        overflow: hidden;
+      }
+      .card-container {
+        perspective: 1000px;
+        width: 400px;
+        height: 600px;
+      }
+      .card {
+        width: 100%;
+        height: 100%;
+        position: relative;
+        transform-style: preserve-3d;
+        transition: transform 0.8s;
+        cursor: pointer;
+      }
+      .card.flipped {
+        transform: rotateY(180deg);
+      }
+      .card-face {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        backface-visibility: hidden;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 20px;
+      }
+      .front {
+        background: linear-gradient(45deg, #ff6b6b, #feca57);
+        color: white;
+      }
+      .back {
+        background: linear-gradient(45deg, #48cae4, #023e8a);
+        color: white;
+        transform: rotateY(180deg);
+      }
+      .front h1 {
+        font-size: 2em;
+        margin-bottom: 20px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+      }
+      .back h2 {
+        font-size: 1.8em;
+        margin-bottom: 20px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+      }
+      .back p {
+        font-size: 1.2em;
+        line-height: 1.6;
+        margin-bottom: 20px;
+      }
+      .image-container {
+        width: 200px;
+        height: 200px;
+        border-radius: 50%;
+        overflow: hidden;
+        margin: 20px 0;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      }
+      .image-container img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .click-hint {
+        position: absolute;
+        bottom: 10px;
+        font-size: 0.9em;
+        opacity: 0.8;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card-container">
+      <div class="card" id="card">
+        <div class="card-face front">
+          <h1>Kartu Ucapan Semangat</h1>
+          <div class="image-container">
+            <img src="si nok.jpg" alt="Gambar Motivasi" />
+          </div>
+          <p class="click-hint">Klik untuk membuka</p>
+        </div>
+        <div class="card-face back">
+          <h2>Dari mas buat adek</h2>
+          <p>
+            Semangat yaa adiku yang mas paling sayang yang cantiknya luar biasa,
+            semangat kuliahnya ya nok jangan pernah ngerasa sendirian ya mas
+            selalu ada buat kamu,kalo ada apa2 boleh bilang sama mas. Maaf yaa
+            masmu suka sibuk. love uuu!
+          </p>
+          <div class="image-container">
+            <img src="si nok.jpg" alt="Gambar Motivasi" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const card = document.getElementById("card");
+      card.addEventListener("click", () => {
+        card.classList.toggle("flipped");
+      });
+    </script>
+  </body>
+</html>
